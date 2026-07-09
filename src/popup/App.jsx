@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { testGitHubConnection } from "../services/github";
 import "./popup.css";
 
 function App() {
@@ -41,6 +42,17 @@ function App() {
       }
     );
   }
+  async function testConnection() {
+  setMessage("Testing connection...");
+
+  try {
+    await testGitHubConnection(username, repository, token);
+
+    setMessage("GitHub connected successfully! ✅");
+  } catch (error) {
+    setMessage("Connection failed ❌");
+  }
+}
 
   return (
     <div className="container">
@@ -86,6 +98,13 @@ function App() {
 
         <button type="submit">
           Save Configuration
+        </button>
+        <button
+          type="button"
+          className="test-button"
+          onClick={testConnection}
+        >
+        Test GitHub Connection
         </button>
       </form>
 
